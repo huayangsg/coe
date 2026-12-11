@@ -1,0 +1,26 @@
+# 每天自动从 LTA 官网拿最新 PQP，有变化就更新 pqp.json
+name: Update PQP from LTA
+on:
+  schedule:
+    - cron: "17 1,10 * * *"   # 每天两次（新加坡时间 9:17am 和 6:17pm）
+  workflow_dispatch: {}        # 也可以在 Actions 页面手动按 "Run workflow"
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - run: python3 scripts/update_pqp.py
+      - name: Commit if changed
+        run: |
+          if ! git diff --quiet pqp.json; then
+            git config user.name "pqp-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add pqp.json
+            git commit -m "Update PQP from LTA"
+            git push
+          else
+            echo "No change"
+          fi
