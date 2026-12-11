@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>COE Renewal 计算器 | 华阳 Hua Yang</title>
+<meta name="description" content="COE 快到期？30 秒算出 renew 要多少钱。COE renewal 一站式办理，renew 前免费车况检查。Hua Yang, Carros Centre.">
+<meta property="og:title" content="COE 快到期？30 秒算出 renew 要多少钱 | 华阳 Hua Yang">
+<meta property="og:description" content="最新 PQP 计算器 · COE renewal 一站式办理 · 免费车况检查">
+<meta name="theme-color" content="#B5121B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B5121B'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23FBF5EA' font-family='sans-serif' font-weight='700'%3E华%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --cream:#FBF5EA; --cream-2:#F4EAD7; --card:#FFFDF8;
+  --red:#B5121B; --red-dark:#8E0E15; --red-soft:#F7E3DF;
+  --ink:#2A211C; --muted:#6E625A; --line:#E6D9C3;
+  --wa:#1FA855;
+  --r:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",Roboto,Helvetica,Arial,sans-serif;
+  background:var(--cream); color:var(--ink); line-height:1.55; font-size:16px;
+  padding-bottom:84px;
+}
+a{color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+.en{display:block;color:var(--muted);font-size:.86em;font-weight:500;letter-spacing:.01em}
+
+/* Header */
+header{background:var(--card);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.badge{width:38px;height:38px;border-radius:10px;background:var(--red);color:var(--cream);display:grid;place-items:center;font-weight:800;font-size:20px}
+.brand b{display:block;font-size:17px;line-height:1.1}
+.brand small{display:block;font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.hdr-wa{font-size:14px;font-weight:600;color:var(--red);text-decoration:none;border:1.5px solid var(--red);border-radius:999px;padding:6px 14px}
+
+/* Hero */
+.hero{background:var(--red);color:var(--cream);padding:34px 0 86px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:38px;height:4px;
+  background:repeating-linear-gradient(90deg,rgba(251,245,234,.35) 0 28px,transparent 28px 52px)}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(251,245,234,.16);padding:5px 10px;border-radius:6px;margin-bottom:14px}
+h1{font-size:clamp(26px,7.4vw,42px);line-height:1.2;font-weight:800;letter-spacing:-.01em}
+h1 .hl{color:#FFE7B8}
+h1 .nw{white-space:nowrap}
+.hero p.en-sub{margin-top:10px;font-size:16px;opacity:.88}
+
+/* Calculator */
+.calc{background:var(--card);border-radius:20px;box-shadow:0 10px 30px rgba(90,40,20,.12),0 1px 0 var(--line);padding:22px 18px;margin-top:-64px;position:relative;z-index:2}
+.step-label{font-size:14px;font-weight:700;margin-bottom:10px;display:flex;align-items:baseline;gap:8px}
+.step-label .n{width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;display:inline-grid;place-items:center;flex:none;transform:translateY(-1px)}
+.step-label .en{display:inline;font-size:12px}
+.opts{display:grid;gap:8px;margin-bottom:20px}
+.opts.cats{grid-template-columns:1fr 1fr}
+.opts.yrs{grid-template-columns:1fr 1fr}
+.opt{appearance:none;border:1.5px solid var(--line);background:var(--cream);border-radius:12px;padding:11px 12px;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s,background .15s}
+.opt b{display:block;font-size:16px}
+.opt span{display:block;font-size:12px;color:var(--muted);line-height:1.35;margin-top:2px}
+.opt[aria-pressed="true"]{border-color:var(--red);background:var(--red-soft);box-shadow:inset 0 0 0 1px var(--red)}
+.opt[aria-pressed="true"] b{color:var(--red)}
+.opt:focus-visible{outline:3px solid #F2B8B0;outline-offset:2px}
+
+.result{background:var(--cream-2);border-radius:14px;padding:18px 16px;text-align:center}
+.result .lbl{font-size:13px;color:var(--muted);font-weight:600}
+.amount{font-size:clamp(38px,11vw,52px);font-weight:800;color:var(--red);letter-spacing:-.02em;line-height:1.1;margin:4px 0 6px;font-variant-numeric:tabular-nums}
+.month{display:inline-block;font-size:13px;font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.calc-note{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.5}
+.calc-note.warn{color:var(--red-dark)}
+.next-month{font-size:13px;margin-top:10px;color:var(--ink)}
+.sec-head{display:flex;align-items:center;gap:10px;margin:26px 0 14px;padding-top:20px;border-top:1px dashed var(--line)}
+.sec-head .pill{white-space:nowrap;flex:none;background:var(--ink);color:var(--cream);font-size:12px;font-weight:800;padding:4px 10px;border-radius:6px;letter-spacing:.04em}
+.sec-head b{font-size:16px}
+.sec-head .en{display:inline;font-size:12px}
+.hint{font-size:12px;color:var(--muted);margin:-4px 0 10px}
+.field{margin-bottom:18px}
+.inp{display:flex;align-items:center;border:1.5px solid var(--line);background:var(--cream);border-radius:12px;padding:0 14px;height:52px}
+.inp:focus-within{border-color:var(--red);box-shadow:0 0 0 3px #F6D5CF}
+.inp span{color:var(--muted);font-weight:700;font-size:17px}
+.inp input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:19px;font-weight:700;color:var(--ink);padding:0 6px;outline:none;font-variant-numeric:tabular-nums}
+.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.chips .chip{padding:8px 0}
+.chip{appearance:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--red);background:var(--red-soft);color:var(--red)}
+.chip:disabled{opacity:.35;cursor:not-allowed}
+.tenure{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.tenure .chip{padding:10px 0;border-radius:10px;font-size:15px}
+.loan-out{background:var(--ink);color:var(--cream);border-radius:14px;padding:18px 16px}
+.loan-out .big{text-align:center;padding-bottom:14px;border-bottom:1px solid rgba(251,245,234,.15);margin-bottom:12px}
+.loan-out .big .lbl{font-size:13px;color:#CDBFAE;font-weight:600}
+.loan-out .big .v{font-size:clamp(34px,10vw,46px);font-weight:800;color:#FFE7B8;line-height:1.15;font-variant-numeric:tabular-nums}
+.loan-out .big .v small{font-size:16px;color:#CDBFAE;font-weight:600}
+.lrow{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:5px 0;font-variant-numeric:tabular-nums}
+.lrow span{color:#CDBFAE}
+.lrow b{font-weight:700}
+/* Predictor */
+.pred{background:var(--card);border-radius:20px;box-shadow:0 1px 0 var(--line);border:1px solid var(--line);padding:22px 18px;margin-top:22px}
+.pred .tag{display:inline-block;background:#FFE7B8;color:var(--red-dark);font-weight:800;font-size:12px;padding:4px 10px;border-radius:6px;letter-spacing:.06em}
+.pred h3{font-size:21px;line-height:1.3;margin:10px 0 4px}
+.pred h3 .en{font-size:13px;margin-top:2px}
+.pred .explain{font-size:13.5px;color:var(--muted);margin:8px 0 16px;background:var(--cream);border-radius:12px;padding:10px 12px}
+.pred .explain b{color:var(--ink)}
+.opts.cats.sm .opt{padding:9px 6px;text-align:center}
+.opts.cats.sm{grid-template-columns:repeat(4,1fr)}
+.tl{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px 8px;align-items:center;font-size:14px;margin-bottom:18px;font-variant-numeric:tabular-nums}
+.tl .hd{font-size:11.5px;color:var(--muted);font-weight:700;text-align:center}
+.tl .mo{font-weight:700;font-size:13px;white-space:nowrap}
+.tl .cell{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center;font-weight:700}
+.tl .cell.guess{background:#FFF4DC;border:1.5px dashed #E0A84A;color:var(--red-dark)}
+.tl .cell.guess small{display:block;font-size:10.5px;font-weight:600;color:#A8741E}
+.pred-out{background:var(--cream-2);border-radius:14px;padding:16px;text-align:center}
+.pred-out .lbl{font-size:13px;color:var(--muted);font-weight:700}
+.pred-out .v{font-size:clamp(34px,10vw,46px);font-weight:800;color:var(--red);line-height:1.15;font-variant-numeric:tabular-nums}
+.pred-out .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.pred-out .two div{background:var(--card);border-radius:10px;padding:8px;font-size:12.5px;color:var(--muted)}
+.pred-out .two b{display:block;font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}
+.trend{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;padding:6px 14px;border-radius:12px;line-height:1.35}
+.trend small{font-weight:600;font-size:11.5px;opacity:.85}
+.trend.up{background:#FBE0DC;color:var(--red-dark)}
+.trend.down{background:#DDF1E3;color:#17703A}
+.trend.same{background:var(--card);color:var(--muted)}
+.disclaimer{font-size:12px;color:var(--muted);text-align:center;margin-top:14px;line-height:1.5}
+
+/* Buttons */
+.btn-wa{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;font-size:17px;border-radius:14px;padding:15px 18px;margin-top:16px;box-shadow:0 4px 14px rgba(31,168,85,.28)}
+.btn-wa small{display:block;font-weight:500;font-size:12px;opacity:.92}
+.btn-wa svg{width:26px;height:26px;flex:none}
+
+/* Sections */
+section.block{padding:44px 0 6px}
+h2{font-size:24px;line-height:1.25;font-weight:800;margin-bottom:6px}
+h2 .en{font-size:14px;margin-top:4px}
+.kicker{color:var(--red);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.lead{color:var(--muted);margin:10px 0 18px}
+
+.list{display:grid;gap:10px}
+.item{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.ico{width:40px;height:40px;border-radius:10px;background:var(--red-soft);color:var(--red);display:grid;place-items:center;flex:none}
+.ico svg{width:22px;height:22px}
+.item b{display:block;font-size:16px}
+.item p{font-size:14px;color:var(--muted)}
+
+.free{background:var(--ink);color:var(--cream);border-radius:20px;padding:26px 20px;position:relative;overflow:hidden}
+.free .tag{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:13px;padding:4px 10px;border-radius:6px;letter-spacing:.06em}
+.free h2{margin-top:12px}
+.free h2 .en{color:#CDBFAE}
+.free p.lead{color:#D9CDBD}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-top:6px}
+.checks li{list-style:none;font-size:14px;display:flex;gap:8px;align-items:flex-start}
+.checks li::before{content:"";width:16px;height:16px;flex:none;margin-top:3px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.2l2.6 2.5L12 5.4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.checks li .en{display:block;font-size:12px;color:#BFB1A0}
+
+.steps{counter-reset:s;display:grid;gap:0}
+.stp{display:flex;gap:14px;position:relative;padding-bottom:18px}
+.stp:not(:last-child)::before{content:"";position:absolute;left:19px;top:40px;bottom:0;width:2px;background:var(--line)}
+.stp .num{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center;flex:none;font-size:17px}
+.stp b{display:block;font-size:16px;padding-top:2px}
+.stp p{font-size:14px;color:var(--muted)}
+
+.contact{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.crow{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed var(--line)}
+.crow:last-of-type{border-bottom:0}
+.crow .ico{width:36px;height:36px}
+.crow b{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.crow a,.crow span.v{font-size:16px;font-weight:600;text-decoration:none}
+.map-btn{display:block;text-align:center;margin-top:10px;padding:12px;border-radius:12px;border:1.5px solid var(--ink);text-decoration:none;font-weight:700}
+
+footer{text-align:center;font-size:12px;color:var(--muted);padding:34px 20px 20px;line-height:1.6}
+
+/* Sticky WhatsApp bar */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(251,245,234,.96);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.sticky .btn-wa{margin:0 auto;max-width:600px;padding:12px 16px;font-size:16px}
+
+@media (min-width:720px){
+  .hero{padding:48px 0 96px}
+  .calc{padding:28px}
+  .opts.cats{grid-template-columns:repeat(4,1fr)}
+  .list.two{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:no-preference){.opt{transition:all .15s}}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="华阳 Hua Yang">
+      <span class="badge">华</span>
+      <span><b>华阳 Hua Yang</b><small>Used Cars · Carros Centre</small></span>
+    </a>
+    <a class="hdr-wa js-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 1. 标题 -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">COE Renewal · 最新 PQP</span>
+      <h1>COE 快到期？<br><span class="hl">30 秒</span>算出 <span class="nw">renew 要多少钱</span></h1>
+      <p class="en-sub">COE expiring soon? Find out your renewal cost in 30 seconds.</p>
+    </div>
+  </section>
+
+  <!-- 2. 计算器 -->
+  <div class="wrap">
+    <div class="calc" id="calculator">
+      <div class="step-label"><span class="n">1</span>选择 COE 类别 <span class="en">COE Category</span></div>
+      <div class="opts cats" role="group" aria-label="COE Category">
+        <button class="opt" data-cat="A" aria-pressed="true"><b>Cat A</b><span>汽车 ≤1600cc<br>Cars ≤1600cc &amp; ≤97kW</span></button>
+        <button class="opt" data-cat="B" aria-pressed="false"><b>Cat B</b><span>汽车 &gt;1600cc<br>Cars &gt;1600cc or &gt;97kW</span></button>
+        <button class="opt" data-cat="C" aria-pressed="false"><b>Cat C</b><span>货车 / 巴士<br>Goods vehicles &amp; buses</span></button>
+        <button class="opt" data-cat="D" aria-pressed="false"><b>Cat D</b><span>摩托车<br>Motorcycles</span></button>
+      </div>
+
+      <div class="step-label"><span class="n">2</span>COE 要 renew 几年？ <span class="en">COE renewal period</span></div>
+      <p class="hint">这是 COE 的有效期，不是贷款年限。This is how long your COE is valid, not the loan tenure.</p>
+      <div class="opts yrs" role="group" aria-label="Renewal period">
+        <button class="opt" data-yrs="10" aria-pressed="true"><b>COE 10 年 <small style="font-weight:600">years</small></b><span>付 100% PQP</span></button>
+        <button class="opt" data-yrs="5" aria-pressed="false"><b>COE 5 年 <small style="font-weight:600">years</small></b><span>付 50% PQP</span></button>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <div class="lbl" id="resLabel">Cat A · 10 年 PQP</div>
+        <div class="amount" id="amount">$—</div>
+        <span class="month" id="month">PQP 生效月份 Effective: —</span>
+        <p class="next-month" id="nextMonth" hidden></p>
+        <p class="calc-note" id="fiveNote" hidden></p>
+      </div>
+      <p class="disclaimer">只显示 PQP 金额，不含其他费用。价格以 LTA 公布为准。<br>PQP amount only, excluding other fees. Subject to LTA's published rates.</p>
+
+      <div class="sec-head"><span class="pill">贷款 LOAN</span><div><b>想分期付？算月供</b><span class="en" style="display:block">Pay monthly? Estimate your instalment</span></div></div>
+
+      <div class="field">
+        <div class="step-label"><span class="n">3</span>首付 <span class="en">Downpayment</span></div>
+        <div class="inp"><span>$</span><input id="down" type="text" inputmode="numeric" autocomplete="off" value="0" aria-label="Downpayment"></div>
+        <div class="chips" id="downChips">
+          <button class="chip" data-pct="0" aria-pressed="true">0%</button>
+          <button class="chip" data-pct="10" aria-pressed="false">10%</button>
+          <button class="chip" data-pct="20" aria-pressed="false">20%</button>
+          <button class="chip" data-pct="30" aria-pressed="false">30%</button>
+          <button class="chip" data-pct="50" aria-pressed="false">50%</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="step-label"><span class="n">4</span>年利率 <span class="en">Interest rate (flat, p.a.)</span></div>
+        <p class="hint" id="rateHint">利率从 2.58% 起 · Rates from 2.58% p.a.</p>
+        <div class="inp"><input id="rate" type="text" inputmode="decimal" autocomplete="off" aria-label="Interest rate"><span>% 每年</span></div>
+      </div>
+
+      <div class="field">
+        <div class="step-label"><span class="n">5</span>贷款年限 <span class="en">Loan tenure</span></div>
+        <p class="hint" id="tenureHint">COE renewal 贷款最长 7 年。Max 7 years.</p>
+        <div class="tenure" id="tenure">
+          <button class="chip" data-t="1" aria-pressed="false">1</button><button class="chip" data-t="2" aria-pressed="false">2</button><button class="chip" data-t="3" aria-pressed="false">3</button><button class="chip" data-t="4" aria-pressed="false">4</button><button class="chip" data-t="5" aria-pressed="false">5</button><button class="chip" data-t="6" aria-pressed="false">6</button><button class="chip" data-t="7" aria-pressed="true">7</button>
+        </div>
+        <p class="hint" style="margin-top:6px;text-align:center">年 years</p>
+      </div>
+
+      <div class="loan-out" aria-live="polite">
+        <div class="big"><div class="lbl">每月供款 Monthly instalment</div><div class="v" id="monthly">$—<small> /月</small></div></div>
+        <div class="lrow"><span>需付 PQP · PQP payable</span><b id="lPqp">—</b></div>
+        <div class="lrow"><span>首付 · Downpayment</span><b id="lDown">—</b></div>
+        <div class="lrow"><span>贷款额 · Loan amount</span><b id="lLoan">—</b></div>
+        <div class="lrow"><span>总利息 · Total interest</span><b id="lInt">—</b></div>
+        <div class="lrow"><span>贷款年限 · Tenure</span><b id="lTen">—</b></div>
+      </div>
+      <p class="disclaimer">月供只是估算，按 flat rate 计算；实际利率和贷款以银行 / 金融公司批准为准。<br>Estimate only, based on flat rate. Actual rate and loan subject to approval.</p>
+
+      <a class="btn-wa js-wa" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.2 10 10 5.3 16 5.3S26.8 10 26.8 15.8 22 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5v-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.7-.5z"/></svg>
+        <span>WhatsApp 我们办理 renew<small>Free inspection · 免费车况检查</small></span>
+      </a>
+    </div>
+
+
+    <!-- 2b. 预判下个月 PQP -->
+    <div class="pred" id="predict" hidden>
+      <span class="tag">预测 FORECAST</span>
+      <h3>预判下个月 renew 要多少？<span class="en">Forecast next month's PQP</span></h3>
+      <p class="explain" id="pExplain">—</p>
+
+      <div class="step-label"><span class="n">1</span>COE 类别 <span class="en">Category</span></div>
+      <div class="opts cats sm" role="group" aria-label="Forecast category">
+        <button class="opt" data-pcat="A" aria-pressed="true"><b>Cat A</b></button>
+        <button class="opt" data-pcat="B" aria-pressed="false"><b>Cat B</b></button>
+        <button class="opt" data-pcat="C" aria-pressed="false"><b>Cat C</b></button>
+        <button class="opt" data-pcat="D" aria-pressed="false"><b>Cat D</b></button>
+      </div>
+
+      <div class="step-label"><span class="n">2</span>你觉得接下来的 COE 价格会是？ <span class="en">Your guess</span></div>
+      <div class="inp"><span>$</span><input id="guess" type="text" inputmode="numeric" autocomplete="off" aria-label="Guess next COE price"></div>
+      <div class="chips" id="guessChips">
+        <button class="chip" data-g="-5">−5%</button>
+        <button class="chip" data-g="-2">−2%</button>
+        <button class="chip" data-g="0" aria-pressed="true">同上期</button>
+        <button class="chip" data-g="2">+2%</button>
+        <button class="chip" data-g="5">+5%</button>
+      </div>
+      <p class="hint" id="guessHint" style="margin-top:8px">—</p>
+
+      <div class="step-label" style="margin-top:14px"><span class="n">3</span>6 期 COE 价格 <span class="en">6 bidding exercises</span></div>
+      <div class="tl" id="tl"></div>
+
+      <div class="pred-out" aria-live="polite">
+        <div class="lbl" id="pLbl">预计 PQP</div>
+        <div class="v" id="pVal">$—</div>
+        <div class="two">
+          <div>COE renew 10 年<b id="p10">—</b></div>
+          <div>COE renew 5 年<b id="p5">—</b></div>
+        </div>
+        <span class="trend same" id="pTrend">—</span>
+      </div>
+      <p class="disclaimer">只是根据 LTA 公式和你的假设做的预估，不是官方价格。实际以 LTA 公布为准。<br>Estimate only, based on LTA's formula and your guess. Not an official price.</p>
+    </div>
+
+    <!-- 3. 我们的服务 -->
+    <section class="block" id="services">
+      <div class="kicker">Our Service</div>
+      <h2>COE renewal 一站式办理<span class="en">One-stop COE renewal service</span></h2>
+      <p class="lead">从查价、检查到办好手续，我们全程帮你处理，你不用自己跑。</p>
+      <div class="list two">
+        <div class="item"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></div>
+          <div><b>帮你查 PQP、算清楚</b><p>Check the latest PQP and explain your options clearly.</p></div></div>
+        <div class="item"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
+          <div><b>Renew 前免费车况检查</b><p>Free health check before you commit.</p></div></div>
+        <div class="item"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z"/></svg></div>
+          <div><b>帮你办好 renew 手续</b><p>We handle the renewal paperwork for you.</p></div></div>
+        <div class="item"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></div>
+          <div><b>不 renew？也可以帮你</b><p>Thinking of selling instead? Ask us for a quote.</p></div></div>
+      </div>
+    </section>
+
+    <!-- 4. 免费车况检查 -->
+    <section class="block" id="inspection">
+      <div class="free">
+        <span class="tag">FREE · 免费</span>
+        <h2>Renew 之前，先免费检查车子<span class="en">Free vehicle inspection before you renew</span></h2>
+        <p class="lead">花几万块 renew 之前，先知道车子的真实状况，再决定值不值得 renew。</p>
+        <ul class="checks">
+          <li><span>引擎与变速箱<span class="en">Engine &amp; gearbox</span></span></li>
+          <li><span>刹车与轮胎<span class="en">Brakes &amp; tyres</span></span></li>
+          <li><span>底盘与避震<span class="en">Suspension &amp; chassis</span></span></li>
+          <li><span>冷气与电瓶<span class="en">Aircon &amp; battery</span></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. Renew 流程 -->
+    <section class="block" id="process">
+      <div class="kicker">How it works</div>
+      <h2>Renew 流程，简单 4 步<span class="en">4 simple steps</span></h2>
+      <div class="steps" style="margin-top:18px">
+        <div class="stp"><div class="num">1</div><div><b>WhatsApp 联系我们</b><p>Send us your car plate number and COE expiry date.</p></div></div>
+        <div class="stp"><div class="num">2</div><div><b>来店免费车况检查</b><p>Bring your car down for a free inspection.</p></div></div>
+        <div class="stp"><div class="num">3</div><div><b>确认费用，帮你办理</b><p>Confirm the cost and we handle the renewal.</p></div></div>
+        <div class="stp"><div class="num">4</div><div><b>完成，安心继续开</b><p>Done — keep driving with peace of mind.</p></div></div>
+      </div>
+    </section>
+
+    <!-- 6. WhatsApp -->
+    <section class="block" id="whatsapp" style="padding-top:20px">
+      <a class="btn-wa js-wa" href="#" target="_blank" rel="noopener" style="font-size:18px;padding:17px">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.2 10 10 5.3 16 5.3S26.8 10 26.8 15.8 22 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5v-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.7-.5z"/></svg>
+        <span>WhatsApp 预约免费检查<small>Book your free inspection</small></span>
+      </a>
+    </section>
+
+    <!-- 7. 地址和联系方式 -->
+    <section class="block" id="contact">
+      <div class="kicker">Visit us</div>
+      <h2>地址与联系方式<span class="en">Address &amp; contact</span></h2>
+      <div class="contact" style="margin-top:16px">
+        <div class="crow"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+          <div><b>地址 Address</b><span class="v" id="addr">Carros Centre, 60 Jalan Lam Huat</span></div></div>
+        <div class="crow"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></div>
+          <div><b>电话 Phone</b><a id="phone" href="#">—</a></div></div>
+        <div class="crow"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div><b>营业时间 Opening hours</b><span class="v" id="hours">—</span></div></div>
+        <a class="map-btn" id="mapBtn" href="#" target="_blank" rel="noopener">在 Google Maps 打开 · Open in Maps</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  © <span id="yr"></span> 华阳 Hua Yang · Carros Centre, Singapore<br>
+  PQP 数据来源：LTA 官方公布 · PQP data from LTA. 价格以 LTA 公布为准。
+</footer>
+
+<div class="sticky">
+  <a class="btn-wa js-wa" href="#" target="_blank" rel="noopener">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.2 10 10 5.3 16 5.3S26.8 10 26.8 15.8 22 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5v-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.7-.5z"/></svg>
+    <span>WhatsApp 咨询 COE renewal</span>
+  </a>
+</div>
+
+<script>
+(function(){
+  var C = window.SITE_CONFIG || {};
+  var MZH = ["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"];
+  var MEN = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var CAT_NAME = {A:"Cat A",B:"Cat B",C:"Cat C",D:"Cat D"};
+  var L0 = C.loan || {};
+  var state = {cat:"A", yrs:10, down:0, downPct:0, rate:(L0.defaultRate!=null?L0.defaultRate:2.58), tenure:Math.min(7, L0.maxTenure||7)};
+  var curPqp = 0;
+  var months = {};   // {"2026-12": {A,B,C,D}}
+
+  /* ---- WhatsApp & contact ---- */
+  var num = String(C.whatsappNumber || "").replace(/[^\d]/g, "");
+  var waUrl = "https://wa.me/" + num + "?text=" + encodeURIComponent(C.whatsappMessage || "你好，我想了解 COE renewal 和免费检查");
+  document.querySelectorAll(".js-wa").forEach(function(a){ a.href = waUrl; });
+  var addr = (C.address || "") + (C.unit ? ", " + C.unit : "");
+  document.getElementById("addr").textContent = addr;
+  var ph = document.getElementById("phone");
+  ph.textContent = C.phoneDisplay || ""; ph.href = "tel:" + (C.phoneLink || "");
+  document.getElementById("hours").textContent = C.hours || "";
+  document.getElementById("mapBtn").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent((C.address || "") + " " + (C.unit || ""));
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  /* ---- PQP data ---- */
+  function addFallback(){
+    var f = C.fallbackPQP;
+    if (f && f.month && !months[f.month]) months[f.month] = {A:+f.A, B:+f.B, C:+f.C, D:+f.D};
+  }
+  function sgMonthKey(offset){
+    // 当前新加坡月份 Current month in Singapore (UTC+8)
+    var d = new Date(Date.now() + 8*3600*1000);
+    var y = d.getUTCFullYear(), m = d.getUTCMonth() + (offset||0);
+    y += Math.floor(m/12); m = ((m%12)+12)%12;
+    return y + "-" + (m+1 < 10 ? "0" : "") + (m+1);
+  }
+  function label(key){
+    var p = key.split("-"), y = p[0], m = +p[1]-1;
+    return {zh: y + "年" + MZH[m], en: MEN[m] + " " + y};
+  }
+  function money(n){ return "$" + Math.round(n).toLocaleString("en-SG"); }
+  function amountFor(pqp, yrs){ return yrs === 5 ? Math.ceil(pqp/2) : pqp; }  // LTA：5 年 = 50% PQP，进位到整数
+
+  function pickMonth(){
+    var keys = Object.keys(months).sort();
+    if (!keys.length) return null;
+    var now = sgMonthKey(0);
+    if (months[now]) return now;
+    var past = keys.filter(function(k){ return k <= now; });
+    return past.length ? past[past.length-1] : keys[0];
+  }
+
+  function render(){
+    var key = pickMonth();
+    var amt = document.getElementById("amount");
+    var mon = document.getElementById("month");
+    document.getElementById("resLabel").textContent = CAT_NAME[state.cat] + " · " + state.yrs + " 年 renew（" + (state.yrs===10?"100%":"50%") + " PQP）";
+    if (!key){ amt.textContent = "$—"; mon.textContent = "暂时无法获取 PQP"; return; }
+    var row = months[key], L = label(key);
+    curPqp = amountFor(row[state.cat], state.yrs);
+    amt.textContent = money(curPqp);
+    mon.innerHTML = "PQP 生效月份：" + L.zh + " <span style='color:var(--muted);font-weight:600'>· " + L.en + "</span>";
+
+    var nk = document.getElementById("nextMonth");
+    var next = sgMonthKey(1);
+    if (key === sgMonthKey(0) && months[next]){
+      var NL = label(next);
+      nk.hidden = false;
+      nk.innerHTML = "下个月（" + NL.zh + "）PQP 已公布：<b>" + money(amountFor(months[next][state.cat], state.yrs)) + "</b><br><span style='color:var(--muted);font-size:12px'>" + NL.en + " PQP is out</span>";
+    } else nk.hidden = true;
+
+    var note = document.getElementById("fiveNote");
+    if (state.yrs === 5){
+      note.hidden = false;
+      note.className = "calc-note warn";
+      note.textContent = state.cat === "C"
+        ? "Cat C 选 5 年之后，之后也只能再续 5 年。After a 5-year renewal, Cat C can only renew in 5-year periods."
+        : "注意：Cat A / B / D 选 5 年只能 renew 一次，到期后不能再续。Note: a 5-year renewal can only be done once.";
+    } else note.hidden = true;
+    renderLoan();
+  }
+
+  /* ---- Buttons ---- */
+  function bind(sel, attr, key, num){
+    var btns = document.querySelectorAll(sel);
+    btns.forEach(function(b){
+      b.addEventListener("click", function(){
+        btns.forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        state[key] = num ? +b.getAttribute(attr) : b.getAttribute(attr);
+        render();
+      });
+    });
+  }
+  bind("[data-cat]", "data-cat", "cat", false);
+  bind("[data-yrs]", "data-yrs", "yrs", true);
+
+  // 先用后备价格马上显示，再读取自动更新的 pqp.json
+  /* ---- Loan 贷款 ---- */
+  var downEl = document.getElementById("down"), rateEl = document.getElementById("rate");
+  var downChips = document.querySelectorAll("#downChips .chip"), tenChips = document.querySelectorAll("#tenure .chip");
+  rateEl.value = state.rate;
+  document.getElementById("rateHint").textContent = "利率从 " + state.rate + "% 起 · Rates from " + state.rate + "% p.a.";
+  function toNum(v){ v = parseFloat(String(v).replace(/[^\d.]/g, "")); return isFinite(v) ? v : 0; }
+  function maxTenure(){ var m = Math.min(7, L0.maxTenure || 7); return state.yrs === 5 ? Math.min(m, 5) : m; }  // 贷款不能比 COE 还长
+  function renderLoan(){
+    var pqp = curPqp || 0;
+    if (state.downPct !== null) state.down = Math.round(pqp * state.downPct / 100);
+    var down = Math.min(state.down, pqp);   // 首付不能超过 PQP
+    if (document.activeElement !== downEl) downEl.value = state.down.toLocaleString("en-SG");
+    downChips.forEach(function(c){ c.setAttribute("aria-pressed", state.downPct !== null && +c.dataset.pct === state.downPct ? "true" : "false"); });
+    var mt = maxTenure();
+    if (state.tenure > mt) state.tenure = mt;
+    tenChips.forEach(function(c){ var t = +c.dataset.t; c.disabled = t > mt; c.setAttribute("aria-pressed", t === state.tenure ? "true" : "false"); });
+    document.getElementById("tenureHint").textContent = state.yrs === 5
+      ? "COE 只 renew 5 年，贷款最长 5 年。With a 5-year COE, max loan tenure is 5 years."
+      : "COE renewal 贷款最长 7 年。Max loan tenure is 7 years.";
+    var loan = Math.max(0, pqp - down);
+    var interest = loan * (state.rate / 100) * state.tenure;      // flat rate
+    var monthly = state.tenure ? (loan + interest) / (state.tenure * 12) : 0;
+    document.getElementById("monthly").innerHTML = (pqp ? money(Math.ceil(monthly)) : "$—") + "<small> /月 month</small>";
+    document.getElementById("lPqp").textContent = pqp ? money(pqp) : "—";
+    document.getElementById("lDown").textContent = money(down);
+    document.getElementById("lLoan").textContent = money(loan);
+    document.getElementById("lInt").textContent = money(Math.round(interest));
+    document.getElementById("lTen").textContent = state.tenure + " 年 · " + (state.tenure * 12) + " 个月";
+  }
+  downEl.addEventListener("input", function(){
+    state.downPct = null; state.down = Math.round(toNum(downEl.value)); renderLoan();
+  });
+  downEl.addEventListener("blur", renderLoan);
+  downEl.addEventListener("focus", function(){ if (downEl.value === "0") downEl.select(); });
+  rateEl.addEventListener("input", function(){ var r = toNum(rateEl.value); state.rate = Math.min(r, 30); renderLoan(); });
+  downChips.forEach(function(c){ c.addEventListener("click", function(){ state.downPct = +c.dataset.pct; renderLoan(); }); });
+  tenChips.forEach(function(c){ c.addEventListener("click", function(){ if (!c.disabled){ state.tenure = +c.dataset.t; renderLoan(); } }); });
+
+  /* ---- 预测下个月 PQP Forecast ----
+     LTA 公式：PQP = 前 3 个月（6 期）COE 价格平均，进位到整数 */
+  var qp = {};
+  var P = {cat:"A", g:0, guess:null};   // g = 相对上期的 %，guess = 自己输入的价格
+  var guessEl = document.getElementById("guess");
+  function addMonth(key, n){
+    var y = +key.slice(0,4), m = +key.slice(5,7) - 1 + n;
+    y += Math.floor(m/12); m = ((m%12)+12)%12;
+    return y + "-" + (m+1 < 10 ? "0" : "") + (m+1);
+  }
+  function renderPredict(){
+    var box = document.getElementById("predict");
+    var pubKeys = Object.keys(months).sort();
+    if (!pubKeys.length || !Object.keys(qp).length){ box.hidden = true; return; }
+    var latest = pubKeys[pubKeys.length-1], target = addMonth(latest, 1);
+    var need = [addMonth(target,-3), addMonth(target,-2), addMonth(target,-1)];
+    // 最近一期实际 COE 价格
+    var last = null, qk = Object.keys(qp).sort();
+    for (var i = qk.length-1; i >= 0 && last === null; i--){ var arr = qp[qk[i]][P.cat]; if (arr && arr.length) last = arr[arr.length-1]; }
+    if (last === null){ box.hidden = true; return; }
+    var guess = P.guess !== null ? P.guess : Math.round(last * (1 + P.g/100));
+    if (document.activeElement !== guessEl) guessEl.value = guess.toLocaleString("en-SG");
+    document.querySelectorAll("#guessChips .chip").forEach(function(c){ c.setAttribute("aria-pressed", P.guess === null && +c.dataset.g === P.g ? "true" : "false"); });
+    document.getElementById("guessHint").textContent = "上一期 " + CAT_NAME[P.cat] + " COE 价格：" + money(last) + " · Last COE price";
+
+    var sum = 0, known = 0, html = '<div></div><div class="hd">第 1 期 1st</div><div class="hd">第 2 期 2nd</div>';
+    need.forEach(function(k){
+      var arr = (qp[k] && qp[k][P.cat]) || [], L = label(k);
+      html += '<div class="mo">' + L.zh.slice(5) + ' ' + L.en.slice(0,3) + '</div>';
+      for (var j = 0; j < 2; j++){
+        if (arr[j] != null){ sum += arr[j]; known++; html += '<div class="cell">' + money(arr[j]) + '</div>'; }
+        else { sum += guess; html += '<div class="cell guess">' + money(guess) + '<small>预测 guess</small></div>'; }
+      }
+    });
+    document.getElementById("tl").innerHTML = html;
+    var est = Math.ceil(sum / 6), T = label(target), Lt = label(latest);
+    document.getElementById("pExplain").innerHTML =
+      "<b>" + T.zh + " 的 PQP</b> = " + label(need[0]).zh.slice(5) + "–" + label(need[2]).zh.slice(5) + " 共 6 期 COE 价格的平均。" +
+      (known >= 6 ? "6 期都开完了。" : "已经开了 <b>" + known + " 期</b>，还差 <b>" + (6-known) + " 期</b>，用你的预测来算。") +
+      "<br><span style='font-size:12px'>" + T.en + " PQP = average of the 6 COE prices from " + label(need[0]).en.slice(0,3) + " to " + label(need[2]).en.slice(0,3) + ".</span>";
+    document.getElementById("pLbl").textContent = "预计 " + T.zh + " " + CAT_NAME[P.cat] + " PQP · Est. " + T.en;
+    document.getElementById("pVal").textContent = money(est);
+    document.getElementById("p10").textContent = money(est);
+    document.getElementById("p5").textContent = money(Math.ceil(est/2));
+    var cur = months[latest][P.cat], d = est - cur, tr = document.getElementById("pTrend");
+    if (Math.abs(d) < 1){ tr.className = "trend same"; tr.textContent = "跟 " + Lt.zh + " 差不多 · Same as " + Lt.en; }
+    else if (d > 0){ tr.className = "trend up"; tr.innerHTML = "▲ 比 " + Lt.zh + " 贵 " + money(d) + "<br><small>Up vs " + Lt.en + "</small>"; }
+    else { tr.className = "trend down"; tr.innerHTML = "▼ 比 " + Lt.zh + " 便宜 " + money(-d) + "<br><small>Down vs " + Lt.en + "</small>"; }
+    box.hidden = false;
+  }
+  document.querySelectorAll("[data-pcat]").forEach(function(b, _, all){
+    b.addEventListener("click", function(){
+      all.forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      P.cat = b.dataset.pcat; P.guess = null; renderPredict();
+    });
+  });
+  document.querySelectorAll("#guessChips .chip").forEach(function(c){
+    c.addEventListener("click", function(){ P.g = +c.dataset.g; P.guess = null; renderPredict(); });
+  });
+  guessEl.addEventListener("input", function(){ var v = Math.round(toNum(guessEl.value)); P.guess = v > 0 ? v : null; renderPredict(); });
+  guessEl.addEventListener("blur", renderPredict);
+
+  addFallback(); render();
+  fetch("pqp.json?t=" + Math.floor(Date.now()/600000), {cache:"no-store"})
+    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(j){
+      var m = j && j.months; if (!m) return;
+      Object.keys(m).forEach(function(k){
+        var v = m[k];
+        if (v && v.A && v.B && v.C && v.D) months[k] = {A:+v.A, B:+v.B, C:+v.C, D:+v.D};
+      });
+      if (j.qp) qp = j.qp;
+      render(); renderPredict();
+    })
+    .catch(function(){ /* 拿不到就继续用后备价格 */ });
+})();
+</script>
+</body>
+</html>
